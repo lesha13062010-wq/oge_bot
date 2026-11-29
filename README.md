@@ -49,7 +49,7 @@ oge_bot/
 
 2. Установите зависимости:
    ```bash
-   pip install aiogram python-dotenv
+   pip install -r requirements.txt
    ```
 
 3. Создайте файл `.env` в корне проекта и укажите токен бота от [@BotFather](https://t.me/BotFather):
@@ -62,3 +62,11 @@ oge_bot/
    python bot.py
    ```
    *(На Windows при необходимости используйте `py bot.py`.)*
+
+## Деплой на Render.com (бесплатно)
+
+В репозитории уже есть `render.yaml` и встроенный health-check сервер (`/health`):
+1. Войдите на [render.com](https://render.com) через GitHub.
+2. Нажмите **New → Blueprint**, выберите репозиторий `oge_bot`.
+3. Укажите переменную окружения `BOT_TOKEN` и нажмите **Apply**.
+4. Чтобы бесплатный сервис не засыпал через 15 минут простоя, настройте бесплатный пинг раз в 5–10 минут на `https://<ваш-сервис>.onrender.com/health` (например, через [cron-job.org](https://cron-job.org) или [UptimeRobot](https://uptimerobot.com)).
