@@ -64,7 +64,7 @@ THEORY = {
         "text": (
             "<b>Универсальная схема адреса:</b>\n"
             "<code>протокол://сервер/каталог/имя_файла.расширение</code>\n\n"
-            "<b>Пример:</b> <code>https://inf.ru</code>"
+            "<b>Пример:</b> <code>https://inf.ru/oge/task7.html</code>"
         ),
     },
     8: {

@@ -31,16 +31,20 @@ async def cb_random_task(call: types.CallbackQuery, state: FSMContext):
     await send_task(call, state)
 
 
-@router.callback_query(F.data == "show_solution")
+@router.callback_query(F.data.startswith("show_solution"))
 async def cb_solution(call: types.CallbackQuery, state: FSMContext):
     data = await state.get_data()
     task = data.get("current_task")
-    if task:
-        update_user_stat(call.from_user, is_correct=False)
-        await call.message.answer(
-            f"💡 <b>Разбор задания №{task['number']}:</b>\n{task['explanation']}\n\n"
-            f"✅ <b>Ответ:</b> <code>{task['answer']}</code>",
-            parse_mode="HTML",
-        )
-        await state.clear()
+    button_id = call.data.removeprefix("show_solution_")
+    if not task or button_id != data.get("task_id"):
+        await call.answer("Это задание уже неактуально, возьми новое.", show_alert=True)
+        return
+
+    update_user_stat(call.from_user, is_correct=False)
+    await call.message.answer(
+        f"💡 <b>Разбор задания №{task['number']}:</b>\n{task['explanation']}\n\n"
+        f"✅ <b>Ответ:</b> <code>{task['answer']}</code>",
+        parse_mode="HTML",
+    )
+    await state.clear()
     await call.answer()

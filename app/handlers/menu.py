@@ -14,12 +14,14 @@ async def btn_random(message: types.Message, state: FSMContext):
 
 
 @router.message(F.text == "📝 Выбрать номер (1–10)")
-async def btn_choose_task(message: types.Message):
+async def btn_choose_task(message: types.Message, state: FSMContext):
+    await state.clear()
     await message.answer("Выбери номер задания для тренировки:", reply_markup=get_numbers_keyboard("task"))
 
 
 @router.message(F.text == "📖 Теория по темам")
-async def btn_theory(message: types.Message):
+async def btn_theory(message: types.Message, state: FSMContext):
+    await state.clear()
     await message.answer("Выбери номер задания, чтобы открыть теорию:", reply_markup=get_numbers_keyboard("theory"))
 
 

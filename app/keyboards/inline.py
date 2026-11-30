@@ -12,10 +12,10 @@ def get_numbers_keyboard(prefix: str):
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
 
-def get_task_keyboard(task_num: int):
+def get_task_keyboard(task_num: int, task_id: str):
     return InlineKeyboardMarkup(
         inline_keyboard=[
-            [InlineKeyboardButton(text="💡 Показать решение", callback_data="show_solution")],
+            [InlineKeyboardButton(text="💡 Показать решение", callback_data=f"show_solution_{task_id}")],
             [
                 InlineKeyboardButton(text=f"📖 Теория к №{task_num}", callback_data=f"theory_{task_num}"),
                 InlineKeyboardButton(text="➡️ Случайное", callback_data="random_task"),
